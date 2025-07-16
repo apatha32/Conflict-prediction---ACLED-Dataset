@@ -1,0 +1,68 @@
+### Project Update Report:
+
+#### **Project Title**: ACLED Data Analysis (Sub-Saharan Conflict 2016-2024)
+
+---
+
+### **Progress Overview**:
+
+I’ve completed the following steps in this project:
+
+1. **Data Loading (`load_data.py`)**
+
+   * **Objective**: Load the raw ACLED dataset (`acled_subsaharan_conflict_2016_2024.csv`).
+   * **Outcome**:
+
+     * The dataset contains **205,405 rows** and **29 columns**.
+     * Successfully loaded the data with the correct delimiter (`;`) and ensured it's in the correct format.
+
+2. **Data Cleaning (`clean_data.py`)**
+
+   * **Objective**: Clean and preprocess the data for analysis.
+   * **Steps Taken**:
+
+     * Converted the `event_date` column to a **datetime** object.
+     * Removed columns with irrelevant data such as `notes`, `tags`, and `timestamp`.
+     * Dropped duplicate entries.
+     * Removed rows with missing values for important columns like `event_date`, `latitude`, and `longitude`.
+   * **Outcome**:
+
+     * **202,036 rows** and **25 columns**.
+     * Cleaned data is now ready for exploratory analysis.
+
+3. **Data Testing (`test_clean_data.py`)**
+
+   * **Objective**: Verify if the data is cleaned correctly and check the summary.
+   * **Outcome**: Successfully confirmed the cleaned dataset with 202,036 rows and 25 columns, as expected.
+   * Printed the cleaned data summary and confirmed that the `event_date` is properly formatted.
+
+4. **Exploratory Data Analysis (EDA) (`eda_main.py`)**
+
+   * **Objective**: Perform exploratory data analysis on the cleaned dataset to generate insights.
+   * **Analysis Conducted**:
+
+     * **Basic Summary Stats**: Generated summary statistics of the cleaned data (e.g., mean, median, etc.).
+     * **Event Type Distribution**: Displayed the distribution of event types in the dataset.
+     * **Fatalities Over Time**: Plot of fatalities over the years to visualize trends.
+     * **Event Type Counts**: Visualized the frequency of different event types.
+   * **Outcome**: Generated two key visualizations:
+
+     1. **Fatalities Over Time** (line plot)
+     2. **Event Type Distribution** (bar chart)
+
+### **Visualizations**:
+
+* **Fatalities Over Time**: Shows a dramatic increase in fatalities around 2020, peaking in 2021, and stabilizing in the following years.
+* **Event Type Distribution**: Reveals that **Battles** are the most common event type, followed by **Violence against civilians** and **Protests**.
+
+---
+
+### **Next Steps**:
+
+1. **Feature Engineering**: Focus on transforming the data into a more usable form for machine learning models (if needed).
+2. **Model Building**: Build predictive models (e.g., forecasting event occurrences or fatalities based on region/time).
+3. **Tableau Dashboard**: Import the clean and analyzed data into Tableau for further visualization and presentation.
+
+---
+
+
