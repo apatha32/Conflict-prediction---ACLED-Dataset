@@ -1,0 +1,118 @@
+
+---
+
+### Project Update Report – Update 2
+
+#### Project Title: ACLED Data Analysis (Sub-Saharan Conflict 2016–2024)
+
+---
+
+### Progress Overview:
+
+Since the first project update, we have successfully transitioned from data exploration into the machine learning phase. This update covers the completion of feature engineering, model development, and detailed performance evaluation.
+
+---
+
+### 5. Feature Engineering (feature\_engg.py)
+
+- Objective: Transform the cleaned ACLED dataset into a structured format suitable for predictive modeling and define the target variable for classification.
+
+- Steps Completed:
+
+ • We defined a new binary target variable named high\_fatality. This was computed by flagging all records where the number of fatalities was greater than or equal to 5. These were labeled as 1 (high fatality), while the rest were labeled as 0.
+
+ • To develop meaningful input features, we selected a subset of variables that influence the likelihood of high-fatality events. These included:
+  – event\_type
+  – region
+  – country
+  – interaction
+  – geo\_precision
+  – source\_scale
+  – year
+  – population\_best
+
+ • Categorical features were encoded using one-hot encoding via pandas' get\_dummies function to convert text labels into numeric format. We dropped the first category for each variable to avoid multicollinearity.
+
+ • Finally, we separated the feature matrix (X) from the target variable (y) and ensured that there were no missing values in either.
+
+- Outcome:
+
+ • The final feature matrix has 43 columns, incorporating encoded variables and numeric inputs.
+
+ • Shape of the dataset used for modeling:
+  – Features (X): 144,421 rows × 43 columns
+  – Target (y): Binary labels with class distribution:
+    • Class 0 (Not high fatality): 127,747 samples
+    • Class 1 (High fatality): 16,674 samples
+
+---
+
+### 6. Feature Testing (test\_feature\_engg.py)
+
+- Objective: Ensure that the feature engineering process produced clean, correctly formatted, and meaningful data for training models.
+
+- Outcome:
+
+ • Successfully printed the shape and a sample of the resulting feature matrix.
+ • Confirmed that the binary classification target high\_fatality is correctly populated and balanced enough for training a classifier.
+ • Displayed top 5 rows of the feature set to visually inspect column structure and encoding integrity.
+
+---
+
+### 7. Model Training and Evaluation (model\_training.py)
+
+- Objective: Train a supervised classification model to predict whether an event would be high-fatality based on event characteristics and geography. Evaluate performance using standard classification metrics.
+
+- Model Used:
+ • Random Forest Classifier with 100 decision trees (n\_estimators=100), selected for its robustness to imbalanced data and interpretability.
+
+- Steps Performed:
+
+ • The feature matrix and target vector were split into training and test sets using an 80–20 split.
+
+ • The model was trained using the training data, and predictions were made on the test set.
+
+ • The predicted results were compared with actual outcomes using multiple evaluation metrics and graphical performance tools.
+
+- Results:
+
+ • Overall model accuracy on the test set: 92%
+ • Classification Report:
+
+ \`\`\`
+               precision  recall  f1-score     support
+ No Fatality    0.95        0.97     0.96       25510
+ High Fatality  0.70        0.60     0.65       3375
+ Accuracy:                         0.92
+ Macro avg:                        0.80
+ Weighted avg:                     0.92
+ \`\`\`
+
+ • The model demonstrates excellent predictive power for the majority class (non-high-fatality events) and reasonable sensitivity to the minority class, which is often difficult in real-world conflict data due to class imbalance.
+
+---
+
+### Model Evaluation Visualizations:
+
+To complement the numeric metrics, three key performance visualizations were generated and saved as PNG images:
+
+1. Confusion Matrix – Filename: graph-3.png
+    • Illustrates the breakdown of true positives, true negatives, false positives, and false negatives.
+
+2. ROC Curve – Filename: graph-4.png
+    • Depicts the trade-off between sensitivity and specificity and showcases the model's AUC (Area Under Curve) performance.
+
+3. Precision-Recall Curve – Filename: graph-5.png
+    • Useful for evaluating performance on imbalanced datasets, especially the precision of predicting rare high-fatality events.
+
+---
+
+### Next Steps:
+
+1. Experiment with additional classification algorithms (e.g., XGBoost, Logistic Regression) and perform hyperparameter tuning to boost performance.
+
+2. Consider resampling techniques (e.g., SMOTE, undersampling) to further improve recall for high-fatality events.
+
+3. Begin building a Tableau or Streamlit dashboard to visualize event patterns, model predictions, and key insights interactively.
+
+4. Prepare documentation and interpretability tools (e.g., feature importance plots) for model transparency in the final report.
