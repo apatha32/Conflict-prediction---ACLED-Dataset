@@ -19,7 +19,9 @@ def plot_confusion_matrix(y_true, y_pred, model_name="Model"):
     plt.xlabel('Predicted')
     plt.ylabel('Actual')
     plt.tight_layout()
-    plt.show()
+    fig = plt.gcf()   # Get current figure
+    return fig
+
 
 def plot_roc_curve(y_true, y_prob, model_name="Model"):
     fpr, tpr, _ = roc_curve(y_true, y_prob)
@@ -32,7 +34,9 @@ def plot_roc_curve(y_true, y_prob, model_name="Model"):
     plt.title(f'{model_name} - ROC Curve')
     plt.legend(loc='lower right')
     plt.tight_layout()
-    plt.show()
+    fig = plt.gcf()   # Get current figure
+    return fig
+
 
 def plot_precision_recall_curve(y_true, y_prob, model_name="Model"):
     precision, recall, _ = precision_recall_curve(y_true, y_prob)
@@ -42,7 +46,9 @@ def plot_precision_recall_curve(y_true, y_prob, model_name="Model"):
     plt.ylabel('Precision')
     plt.title(f'{model_name} - Precision-Recall Curve')
     plt.tight_layout()
-    plt.show()
+    fig = plt.gcf()   # Get current figure
+    return fig
+
 
 def print_classification_report(y_true, y_pred):
     print("\nClassification Report:")

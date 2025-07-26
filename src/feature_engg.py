@@ -1,7 +1,7 @@
 import pandas as pd
 import os
-from clean_data import clean_acled_data
-from load_data import load_acled_data
+from src.clean_data import clean_acled_data
+from src.load_data import load_acled_data
 
 def create_features(df):
     """

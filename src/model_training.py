@@ -3,10 +3,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
-from load_data import load_acled_data
-from clean_data import clean_acled_data
-from feature_engg import create_features
-from evaluation_plots import (
+from src.load_data import load_acled_data
+from src.clean_data import clean_acled_data
+from src.feature_engg import create_features
+from src.evaluation_plots import (
     plot_confusion_matrix,
     plot_roc_curve,
     plot_precision_recall_curve,

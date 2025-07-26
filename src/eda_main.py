@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from load_data import load_acled_data
-from clean_data import clean_acled_data
+from src.load_data import load_acled_data
+from src.clean_data import clean_acled_data
 
 def basic_eda(df_clean):
     """
