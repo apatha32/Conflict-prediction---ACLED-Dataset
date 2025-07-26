@@ -1,0 +1,247 @@
+---
+
+# **Final Report – ACLED Conflict Analysis and Prediction (2016–2024)**
+
+## **Project Overview**
+
+This project analyzes the **ACLED (Armed Conflict Location & Event Data)** dataset for Sub-Saharan Africa (2016–2024) to understand patterns of political violence, protests, and conflicts.
+The main goals were:
+
+1. **Data Engineering & Cleaning:** Prepare the dataset for advanced analytics.
+2. **Exploratory Data Analysis (EDA):** Uncover patterns in conflict events and fatalities.
+3. **Feature Engineering:** Transform raw data into machine-learning-ready features.
+4. **Machine Learning Classification:** Predict the likelihood of **high-fatality events** (≥5 fatalities).
+5. **Interactive Dashboard:** Develop a **Streamlit application** to visualize conflict trends and provide event-level predictions.
+
+---
+
+## **Modules and Their Roles**
+
+### **1. `load_data.py`**
+
+* Loads the raw CSV dataset (`acled_subsaharan_conflict_2016_2024.csv`).
+* Ensures correct parsing (e.g., `;` delimiter).
+* Outputs a Pandas DataFrame with 205,405 rows and 29 columns.
+
+### **2. `clean_data.py`**
+
+* Cleans the loaded dataset:
+
+  * Converts `event_date` to datetime.
+  * Drops irrelevant columns (notes, tags, etc.).
+  * Removes duplicates and rows with missing key values.
+* Output: **202,036 rows × 25 columns**.
+
+### **3. `test_clean_data.py`**
+
+* Unit test to validate the cleaning process.
+* Prints summary info and ensures expected row/column counts.
+
+### **4. `eda_main.py`**
+
+* Generates initial exploratory insights:
+
+  * Summary statistics.
+  * Event type frequency.
+  * Fatalities over time trends.
+* Produces **2 EDA plots** (Graph 1 & 2).
+
+### **5. `feature_engg.py`**
+
+* Prepares the dataset for modeling:
+
+  * Creates a binary target variable: `high_fatality` (≥5 fatalities).
+  * Encodes categorical variables using `pd.get_dummies`.
+* Outputs:
+
+  * Feature matrix `X` with 43 features.
+  * Target vector `y`.
+
+### **6. `test_feature_engg.py`**
+
+* Tests the feature engineering process.
+* Validates X-shape: **(144,421 × 43)** and balanced target creation.
+
+### **7. `model_training.py`**
+
+* Splits data (80/20) into training/testing sets.
+* Trains a **Random Forest Classifier**.
+* Evaluates using:
+
+  * Confusion Matrix
+  * ROC Curve
+  * Precision-Recall Curve
+* Achieved **92% accuracy**.
+
+### **8. `model_optimization.py`**
+
+* Improves upon basic Random Forest with:
+
+  * **Balanced Random Forest** (handles class imbalance).
+  * **Feature importance analysis**.
+* Generates advanced evaluation plots.
+
+### **9. `evaluation_plots.py`**
+
+* Contains reusable plotting functions:
+
+  * Confusion Matrix
+  * ROC Curve
+  * Precision-Recall Curve
+  * Classification report printing
+
+### **10. `app.py` (Streamlit Dashboard)**
+
+* Interactive web interface with 3 tabs:
+
+  1. **EDA:** Data preview, fatalities over time, and event type distribution.
+  2. **Predict Event:** User inputs event details → predicts if it is a high-fatality event.
+  3. **Model Performance:** Shows accuracy, confusion matrix, ROC, and PR curves.
+* All logic integrates backend models for real-time prediction.
+
+---
+
+## **Workflow**
+
+1. **Load Data → Clean Data**
+2. **EDA → Graphs 1 & 2**
+3. **Feature Engineering → X and y datasets**
+4. **Train Model (Random Forest) → Graphs 3, 4, 5**
+5. **Optimize Model (Balanced RF) → Graphs 6, 7, 8, 9**
+6. **Deploy Streamlit Dashboard**
+
+---
+
+## **Graph Explanations**
+
+### **Graph 1: Fatalities Over Time (EDA)**
+
+* **Type:** Line plot (2016–2024)
+* **Insight:**
+
+  * A **sharp escalation** starting in 2020 with a peak in 2021 (\~70k fatalities).
+  * Stabilization after 2022.
+* **Use:** Highlights years of intense conflict.
+
+---
+
+### **Graph 2: Event Type Distribution (EDA)**
+
+* **Type:** Bar chart
+* **Insight:**
+
+  * **Battles** dominate (85k+ events).
+  * Followed by **Violence Against Civilians** and **Protests**.
+* **Use:** Shows where intervention strategies may differ.
+
+---
+
+### **Graph 3: Confusion Matrix – Random Forest**
+
+* **Key Metrics:**
+
+  * True Negatives: 24,639
+  * False Positives: 871
+  * False Negatives: 1,334
+  * True Positives: 2,041
+* **Insight:**
+
+  * High overall accuracy but some misclassification of high-fatality events.
+
+---
+
+### **Graph 4: ROC Curve – Random Forest**
+
+* **AUC = 0.90**
+* Demonstrates the model’s ability to separate classes.
+
+---
+
+### **Graph 5: Precision-Recall Curve – Random Forest**
+
+* **Precision vs. Recall:**
+
+  * Good balance but recall dips for rare high-fatality events due to class imbalance.
+
+---
+
+### **Graph 6: Confusion Matrix – Balanced Random Forest**
+
+* Balanced RF improves recall (fewer false negatives) but increases some false positives.
+
+---
+
+### **Graph 7: ROC Curve – Balanced Random Forest**
+
+* **AUC = 0.90**
+
+  * Similar to basic RF but with **better minority class performance**.
+
+---
+
+### **Graph 8: Precision-Recall Curve – Balanced Random Forest**
+
+* More stable precision curve across recall, meaning the optimized model is better at identifying minority classes.
+
+---
+
+### **Graph 9: Feature Importances**
+
+* **Most Influential Predictors:**
+
+  * `population_best` (49%)
+  * `interaction`
+  * `year`
+  * Event type features (Protests, Riots)
+* **Insight:** High-fatality conflicts are influenced by **population exposure and actor interactions**.
+
+---
+
+## **Streamlit Dashboard**
+
+### Tabs:
+
+1. **EDA**
+
+   * Quickly visualize fatalities by year and event type.
+
+2. **Predict Event**
+
+   * **Inputs:** event type, region, country, year, interaction, geo precision, source scale, population.
+   * **Output:** Probability and classification (High/Low fatality event).
+
+3. **Model Performance**
+
+   * Displays updated confusion matrix, ROC, and PR curves interactively.
+
+---
+
+## **Key Results**
+
+* **Accuracy:** 92%
+* **Best model:** Balanced Random Forest
+* **Key Findings:**
+
+  * Conflicts have risen sharply post-2020.
+  * Most high-fatality events are concentrated in specific regions with high interaction and population exposure.
+  * Dashboard enables **real-time, user-driven predictions**.
+
+---
+
+## **Conclusion**
+
+This project demonstrates a complete end-to-end **data science pipeline**, from raw ACLED data to **interactive predictive analytics**, with a focus on practical application in conflict early-warning systems.
+
+
+---
+
+## **What you have now:**
+
+* Cleaned dataset
+* EDA results
+* Machine learning models
+* Optimized Balanced RF model
+* **Streamlit app for prediction and visualization**
+
+---
+
