@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -12,6 +11,9 @@ from src.evaluation_plots import (
     plot_precision_recall_curve,
     print_classification_report
 )
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
 
 st.set_page_config(page_title="ACLED Conflict Prediction", layout="wide")
 
@@ -36,9 +38,9 @@ if 'df' in st.session_state:
     # Tabs for sections
     tab1, tab2, tab3 = st.tabs([" EDA", "Predict Event", " Model Performance"])
 
-  
+    # =====================
     # TAB 1: EDA
-   
+    # =====================
     with tab1:
         st.subheader("Dataset Preview")
         st.dataframe(df.head(20))
@@ -60,9 +62,9 @@ if 'df' in st.session_state:
             plt.xticks(rotation=45, ha="right")
             st.pyplot(fig2)
 
-    
+    # =====================
     # TAB 2: PREDICTION
-   
+    # =====================
     with tab2:
         st.subheader("Predict High Fatality Event")
 
@@ -96,7 +98,11 @@ if 'df' in st.session_state:
 
             # Encode input_df with the same columns as X
             full_df = pd.concat([df[input_dict.keys()], input_df], axis=0)
-            full_encoded = pd.get_dummies(full_df, columns=['event_type','region','country','source_scale'], drop_first=True)
+            full_encoded = pd.get_dummies(
+                full_df,
+                columns=['event_type', 'region', 'country', 'source_scale'],
+                drop_first=True
+            )
 
             # Align with training columns
             full_encoded = full_encoded.reindex(columns=X.columns, fill_value=0)
@@ -111,49 +117,41 @@ if 'df' in st.session_state:
             threshold = 0.1
             pred = 1 if prob >= threshold else 0
 
-
             st.write(f"Prediction Probability of High Fatality Event: **{prob:.2f}**")
             if pred == 1:
-                st.error("Prediction: **HIGH Fatality Event **")
+                st.error("Prediction: **HIGH Fatality Event**")
             else:
-                st.success("Prediction: **Low/No Fatality Event **")
+                st.success("Prediction: **Low/No Fatality Event**")
 
-    
+    # =====================
     # TAB 3: MODEL PERFORMANCE
-   
+    # =====================
     with tab3:
         st.subheader("Model Performance Metrics")
 
         # Generate metrics only when needed
         X, y = create_features(df)
-        from sklearn.model_selection import train_test_split
-        from sklearn.metrics import accuracy_score
-
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
         y_pred = model.predict(X_test)
         y_prob = model.predict_proba(X_test)[:, 1]
 
+        # Accuracy & Classification Report
         st.write(f"Accuracy: {accuracy_score(y_test, y_pred):.2f}")
-        from sklearn.metrics import classification_report
         report = classification_report(y_test, y_pred)
         st.text(report)
 
-
         # Confusion Matrix
-        st.write(" Confusion Matrix")
+        st.write("### Confusion Matrix")
         fig_cm = plot_confusion_matrix(y_test, y_pred, model_name="Random Forest")
         st.pyplot(fig_cm)
-
 
         # ROC Curve
-        st.write(" ROC Curve")
-        fig_cm = plot_confusion_matrix(y_test, y_pred, model_name="Random Forest")
-        st.pyplot(fig_cm)
-
+        st.write("### ROC Curve")
+        fig_roc = plot_roc_curve(y_test, y_prob, model_name="Random Forest")
+        st.pyplot(fig_roc)
 
         # Precision-Recall Curve
-        st.write(" Precision-Recall Curve")
-        fig_cm = plot_confusion_matrix(y_test, y_pred, model_name="Random Forest")
-        st.pyplot(fig_cm)
-
+        st.write("### Precision-Recall Curve")
+        fig_pr = plot_precision_recall_curve(y_test, y_prob, model_name="Random Forest")
+        st.pyplot(fig_pr)
