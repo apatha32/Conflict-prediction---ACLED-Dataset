@@ -62,6 +62,24 @@ if 'df' in st.session_state:
             plt.xticks(rotation=45, ha="right")
             st.pyplot(fig2)
 
+        # -------------------------------
+        # Correlation Matrix Heatmap
+        # -------------------------------
+        st.subheader("Correlation Matrix (Numerical Features)")
+
+        numeric_df = df.select_dtypes(include='number')  # Only numeric columns
+        corr = numeric_df.corr()
+
+        fig_corr, ax_corr = plt.subplots(figsize=(10, 6))
+        im = ax_corr.imshow(corr, cmap='coolwarm', aspect='auto')
+        plt.colorbar(im, ax=ax_corr, fraction=0.046, pad=0.04)
+        ax_corr.set_xticks(range(len(corr.columns)))
+        ax_corr.set_yticks(range(len(corr.columns)))
+        ax_corr.set_xticklabels(corr.columns, rotation=45, ha='right')
+        ax_corr.set_yticklabels(corr.columns)
+        plt.title("Correlation Heatmap")
+        st.pyplot(fig_corr)
+
     # =====================
     # TAB 2: PREDICTION
     # =====================
