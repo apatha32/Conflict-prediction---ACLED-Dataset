@@ -1,4 +1,4 @@
----
+
 
 # **Final Report – ACLED Conflict Analysis and Prediction (2016–2024)**
 
@@ -41,10 +41,11 @@ The main goals were:
 
 * Generates initial exploratory insights:
 
-  * Summary statistics.
-  * Event type frequency.
-  * Fatalities over time trends.
-* Produces **2 EDA plots** (Graph 1 & 2).
+  * Summary statistics
+  * Event type frequency
+  * Fatalities over time trends
+  * Correlation Matrix (added)
+* Produces **3 EDA plots** (Graphs 1, 2 & 10)
 
 ### **5. `feature_engg.py`**
 
@@ -94,17 +95,17 @@ The main goals were:
 
 * Interactive web interface with 3 tabs:
 
-  1. **EDA:** Data preview, fatalities over time, and event type distribution.
-  2. **Predict Event:** User inputs event details → predicts if it is a high-fatality event.
-  3. **Model Performance:** Shows accuracy, confusion matrix, ROC, and PR curves.
-* All logic integrates backend models for real-time prediction.
+  1. **EDA:** Data preview, fatalities over time, event type distribution, correlation heatmap
+  2. **Predict Event:** User inputs event details → predicts if it is a high-fatality event
+  3. **Model Performance:** Shows accuracy, confusion matrix, ROC, and PR curves
+* All logic integrates backend models for real-time prediction
 
 ---
 
 ## **Workflow**
 
 1. **Load Data → Clean Data**
-2. **EDA → Graphs 1 & 2**
+2. **EDA → Graphs 1, 2 & 10**
 3. **Feature Engineering → X and y datasets**
 4. **Train Model (Random Forest) → Graphs 3, 4, 5**
 5. **Optimize Model (Balanced RF) → Graphs 6, 7, 8, 9**
@@ -133,6 +134,17 @@ The main goals were:
   * **Battles** dominate (85k+ events).
   * Followed by **Violence Against Civilians** and **Protests**.
 * **Use:** Shows where intervention strategies may differ.
+
+---
+
+### Graph 10: Correlation Matrix Heatmap (EDA)
+
+* **Type:** Heatmap
+* **Insight:**
+
+  * Reveals linear relationships between numerical features such as `fatalities`, `interaction`, `geo_precision`, and `population_best`.
+  * Weak to moderate correlations overall, which is expected given the diversity of conflict events.
+* **Use:** Helps assess multicollinearity and improve feature selection during modeling.
 
 ---
 
@@ -203,13 +215,11 @@ The main goals were:
 
 1. **EDA**
 
-   * Quickly visualize fatalities by year and event type.
-
+   * Quickly visualize fatalities by year, event type distribution, and correlation between numerical features.
 2. **Predict Event**
 
-   * **Inputs:** event type, region, country, year, interaction, geo precision, source scale, population.
-   * **Output:** Probability and classification (High/Low fatality event).
-
+   * Inputs: event type, region, country, year, interaction, geo precision, source scale, population.
+   * Output: Probability and classification (High/Low fatality event).
 3. **Model Performance**
 
    * Displays updated confusion matrix, ROC, and PR curves interactively.
@@ -230,18 +240,8 @@ The main goals were:
 
 ## **Conclusion**
 
-This project demonstrates a complete end-to-end **data science pipeline**, from raw ACLED data to **interactive predictive analytics**, with a focus on practical application in conflict early-warning systems.
-
-
----
-
-## **What you have now:**
-
-* Cleaned dataset
-* EDA results
-* Machine learning models
-* Optimized Balanced RF model
-* **Streamlit app for prediction and visualization**
+This project demonstrates a complete end-to-end data science pipeline, from raw ACLED data to **interactive predictive analytics**, with a focus on practical application in conflict early-warning systems.
 
 ---
+
 
