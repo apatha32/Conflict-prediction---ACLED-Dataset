@@ -1,77 +1,49 @@
-# Team Reflection
 
-This document is a collective reflection on your team’s final project experience. Discuss what you learned, what went well, what was challenging, and what you'd do differently next time. This is not just for grading — it's for your own growth as future data scientists and collaborators.
 
----
+ Team Reflection – ACLED Conflict Prediction Project
 
 ## 1. What Did You Learn?
 
-What are the **most important skills or lessons** you gained through this project?
+This project significantly enhanced my skills across the entire data science pipeline. I learned how to work with messy, real-world data — especially the importance of proper cleaning, parsing date fields, handling missing values, and encoding categorical features for modeling.
 
-This project significantly improved my end-to-end data science skills.
-Key lessons include:
+Modeling-wise, I developed a strong understanding of building and evaluating classification models, particularly Random Forests. I explored threshold tuning and experimented with balanced classifiers to improve recall for rare high-fatality events.
 
-How to handle messy real-world data (cleaning, encoding, handling missing values).
-
-Building and evaluating a predictive classification model using Random Forest and optimization techniques.
-
-Using GitHub effectively for version control, even when working alone, and managing large files with Git LFS.
-
-Developing an interactive dashboard in Streamlit for presenting insights and model predictions.
-
-Strengthening my understanding of EDA techniques and how to communicate insights through data visualizations.
----
+I also became proficient in developing interactive dashboards using Streamlit, which helped me visualize model performance and allow user-driven predictions. Beyond technical skills, I improved my project management abilities, using GitHub for version control and Git LFS for handling large data files — critical for reproducibility and collaboration, even when working independently.
 
 ## 2. What Went Well?
 
-Describe things that worked effectively in your team — technical or non-technical.
+The project was well-structured from the beginning, with clearly defined phases: loading → cleaning → EDA → feature engineering → modeling → optimization → dashboard. This modular approach made it easier to debug and iterate.
 
-I managed to plan and structure the project well, completing it step by step -> data loading → cleaning → EDA → feature engineering → modeling → dashboard.
+The model itself performed better than expected — achieving \~92% accuracy — and the Balanced Random Forest enhanced recall significantly. The dashboard was functional, easy to use, and visually compelling.
 
-The model's performance exceeded expectations, achieving ~92% accuracy.
+Planning ahead, organizing code into separate modules, and maintaining consistent progress allowed me to meet milestones without last-minute pressure. Streamlit integration also proved effective in making the project feel polished and interactive.
 
-I was able to integrate everything into a functional Streamlit app, which made the results accessible and visually compelling.
+## 3. What Was Challenging?
 
-Clear goals and consistent progress helped me meet deadlines without last-minute stress.
----
+Initially, GitHub was a hurdle, especially with large dataset files. I resolved this by learning how to use Git LFS, which allowed me to manage version control without breaking the repo.
 
-## 3.  What Was Challenging?
+Understanding the ACLED dataset took effort — it contains a large number of variables across countries, regions, actors, and event types. Extracting meaning and structure from this complex data required time and careful exploration.
 
-What obstacles did you face — technically or as a team? How did you address them?
+Streamlit integration caused some friction at first, particularly with local file imports and managing the virtual environment. I overcame this by reorganizing my folder structure, maintaining a `src/` directory for all modules, and adjusting import paths accordingly.
 
-Initially, I had issues with GitHub and handling large dataset files, but learned to use Git LFS to solve that.
-
-Understanding the dataset took time because of its complexity, multiple actors, and regional diversity.
-
-Streamlit integration was tricky at first, especially with import errors and environment setup, but I fixed it by organizing the src/ folder properly.
-
-Tuning the prediction threshold for “High Fatality” events was a challenge because of class imbalance, but experimenting with thresholds improved interpretability.
-
----
+Another big challenge was class imbalance — only \~12% of events were high-fatality. Initially, recall was low, so I tuned the probability threshold and later introduced a Balanced Random Forest to better handle minority class prediction.
 
 ## 4. What Would You Do Differently?
 
-If you could restart this project, what would you change or improve?
+If I were to start this project again, I would begin with a more thorough dataset exploration phase — perhaps comparing multiple datasets before committing to ACLED.
 
-Spend more time at the start exploring multiple datasets before finalizing one.
+I’d also automate more of the data pipeline using Python scripts or Airflow-style workflows, to reduce manual processing steps and make updates easier.
 
-Automate parts of the data pipeline to make the workflow cleaner.
+Model experimentation could have started earlier in parallel with EDA. Including XGBoost or LightGBM models from the beginning would have helped assess whether additional accuracy gains were possible.
 
-Add more advanced models like XGBoost earlier to compare performance.
-
-Start building the dashboard earlier in parallel with modeling, instead of after modeling was complete.
----
+Finally, I would build a basic version of the dashboard during the mid-stages rather than waiting until the end, so that design and layout could evolve alongside the analysis.
 
 ## 5. Final Thoughts
 
-Any final takeaways, surprises, or things you’re proud of?
+Although I worked independently, this project felt like a real-world team project — I had to wear multiple hats: data engineer, data scientist, ML engineer, visualization designer, and project manager.
 
-Even though I worked solo, this felt like a real-world collaborative project because I had to manage everything, i.e, coding, analysis, visualization, presentation, and GitHub.
+I’m especially proud of how cohesive and complete the final output became — with well-organized scripts, high-performing models, comprehensive visualizations, and a fully functional Streamlit dashboard.
 
-I am proud of how cohesive the final project became, with structured scripts, high-performing models, and a working interactive dashboard.
+The project gave me real confidence in my ability to take a raw dataset and turn it into a deployable, meaningful data product — an essential skill for any aspiring data scientist.
 
-This project gave me the confidence to independently design and deliver end-to-end data science solutions.
 
----
-
-Note: **Each team member should contribute to this reflection.** 
